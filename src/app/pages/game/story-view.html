@@ -1,11 +1,16 @@
 <div class="min-h-dvh max-w-2xl mx-auto p-4 md:p-6 flex flex-col gap-4">
-  <header>
-    <div class="text-sm opacity-60">Storia {{ storyNumber() }} di {{ storyCount() }} 📖</div>
-    <h2 class="text-2xl md:text-3xl font-black break-words">{{ store.readingStory()?.title }}</h2>
+  <!-- pr-24: spazio per i controlli fissi in alto a destra (lingua + tema) -->
+  <header class="pr-24">
+    <div class="text-sm opacity-60">
+      {{ 'story.counter' | transloco: { n: storyNumber(), total: storyCount() } }}
+    </div>
+    <h2 class="text-2xl md:text-3xl font-black break-words">
+      {{ 'game.storyTitle' | transloco: { name: starterName() } }}
+    </h2>
   </header>
 
   @if (storyIsEmpty()) {
-    <div class="sp-card text-center opacity-70">Questa storia è rimasta senza paragrafi.</div>
+    <div class="sp-card text-center opacity-70">{{ 'game.emptyStory' | transloco }}</div>
   } @else {
     <div class="flex flex-col gap-3">
       @for (paragraph of revealedParagraphs(); track $index) {
@@ -23,10 +28,10 @@
     @if (store.isHost()) {
       <button matButton="filled" class="!px-8" (click)="session.readingNext()">
         <mat-icon>auto_stories</mat-icon>
-        {{ buttonLabel() }}
+        {{ buttonKey() | transloco }}
       </button>
     } @else {
-      <p class="opacity-60">L'host sta leggendo la storia… 🎙️</p>
+      <p class="opacity-60">{{ 'story.hostReading' | transloco }}</p>
     }
   </div>
 </div>

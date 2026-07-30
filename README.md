@@ -30,7 +30,7 @@ Vincoli e precisazioni:
 
 La partita si svolge in *R* round, con *N* giocatori. In ogni round ogni giocatore connesso riceve esattamente una storia su cui scrivere, e ogni storia riceve al più un paragrafo.
 
-**Round 1** — Ogni giocatore inizia una nuova storia scrivendone il primo paragrafo. Le storie sono quindi *N*, tante quante i giocatori. Ogni storia si intitola «La storia di {nickname}», dal giocatore che l'ha iniziata.
+**Round 1** — Ogni giocatore inizia una nuova storia scrivendone il primo paragrafo. Le storie sono quindi *N*, tante quante i giocatori. Ogni storia si intitola «La storia di {nickname}», dal giocatore che l'ha iniziata (il titolo è mostrato a ciascun giocatore nella propria lingua).
 
 **Round successivi** — Ogni giocatore riceve randomicamente una storia da proseguire, con questi vincoli:
 - mai la storia che gli è stata assegnata nel round precedente;
@@ -79,11 +79,13 @@ Tutti i giocatori accedono al riepilogo, dove possono rileggere ogni storia ed e
 
 ## Interfaccia
 
-Lo stile è moderno, informale e giocoso. L'interfaccia è solo in italiano (nessuna i18n) e pienamente responsive, mobile-first: il gioco deve essere comodo da telefono. I layout a colonne affiancate valgono da tablet/desktop in su; su mobile gli stessi blocchi si impilano verticalmente.
+Lo stile è moderno, informale e giocoso. L'interfaccia è disponibile in italiano e inglese: di default la lingua segue quella del browser, con un selettore (visibile su ogni schermata) per cambiarla; la scelta è salvata in locale. I testi scritti dai giocatori non vengono tradotti; il titolo delle storie («La storia di X») è invece generato nella lingua di ciascun giocatore.
+
+L'interfaccia è pienamente responsive, mobile-first: il gioco deve essere comodo da telefono. I layout a colonne affiancate valgono da tablet/desktop in su; su mobile gli stessi blocchi si impilano verticalmente.
 
 L'interfaccia supporta tema chiaro e scuro: di default segue le preferenze di sistema, con un interruttore (visibile su ogni schermata) per forzare chiaro o scuro; la scelta è salvata in locale sul dispositivo.
 
-I nickname random prepopolati sono combinazioni buffe in italiano (es. «TassoBirichino», «FenicotteroFilosofo»). Un nickname non può essere vuoto (i bottoni di conferma sono disabilitati) e ha una lunghezza massima di 20 caratteri.
+I nickname random prepopolati sono combinazioni buffe nella lingua attiva (es. «TassoBirichino» in italiano, «CheekyBadger» in inglese). Un nickname non può essere vuoto (i bottoni di conferma sono disabilitati) e ha una lunghezza massima di 20 caratteri.
 
 ### Schermata Host
 
@@ -155,6 +157,7 @@ Framework:
 Librerie aggiuntive:
 - **Trystero** per il multiplayer P2P (WebRTC; strategia di signaling Nostr — il default — su relay pubblici, nessun server proprio)
 - **JSZip** per l'esportazione zip
+- **Transloco** per l'internazionalizzazione (italiano e inglese)
 
 ### Architettura multiplayer
 

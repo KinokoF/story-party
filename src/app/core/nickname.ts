@@ -1,6 +1,8 @@
+import type { AppLanguage } from './language.service';
 import { NICKNAME_MAX_LENGTH } from './models';
 
-const ANIMALS = [
+// Italiano: animale + aggettivo («TassoBirichino»).
+const ANIMALS_IT = [
   'Tasso',
   'Polpo',
   'Riccio',
@@ -23,7 +25,7 @@ const ANIMALS = [
   'Cinghiale',
 ];
 
-const ADJECTIVES = [
+const ADJECTIVES_IT = [
   'Birichino',
   'Filosofo',
   'Sognatore',
@@ -46,13 +48,66 @@ const ADJECTIVES = [
   'Scintillante',
 ];
 
+// Inglese: aggettivo + animale («CheekyBadger»).
+const ADJECTIVES_EN = [
+  'Cheeky',
+  'Zen',
+  'Sneaky',
+  'Atomic',
+  'Galactic',
+  'Bright',
+  'Rebel',
+  'Dancing',
+  'Cosmic',
+  'Turbo',
+  'Dapper',
+  'Greedy',
+  'Curious',
+  'Fearless',
+  'Sparkly',
+  'Dreamy',
+  'Volcanic',
+  'Singing',
+  'Wobbly',
+  'Mysterious',
+];
+
+const ANIMALS_EN = [
+  'Badger',
+  'Octopus',
+  'Hedgehog',
+  'Owl',
+  'Tapir',
+  'Narwhal',
+  'Panda',
+  'Hamster',
+  'Pheasant',
+  'Koala',
+  'Lemur',
+  'Walrus',
+  'Penguin',
+  'Sloth',
+  'Capybara',
+  'Chameleon',
+  'Flamingo',
+  'Ibex',
+  'Pelican',
+  'Platypus',
+];
+
+const WORDS: Record<AppLanguage, { first: readonly string[]; second: readonly string[] }> = {
+  it: { first: ANIMALS_IT, second: ADJECTIVES_IT },
+  en: { first: ADJECTIVES_EN, second: ANIMALS_EN },
+};
+
 function pick<T>(items: readonly T[]): T {
   return items[Math.floor(Math.random() * items.length)];
 }
 
-export function randomNickname(): string {
+export function randomNickname(lang: AppLanguage = 'it'): string {
+  const words = WORDS[lang];
   for (;;) {
-    const nickname = `${pick(ANIMALS)}${pick(ADJECTIVES)}`;
+    const nickname = `${pick(words.first)}${pick(words.second)}`;
     if (nickname.length <= NICKNAME_MAX_LENGTH) {
       return nickname;
     }

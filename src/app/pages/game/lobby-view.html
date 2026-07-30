@@ -1,20 +1,20 @@
 <div class="min-h-dvh max-w-4xl mx-auto p-4 md:p-8 flex flex-col gap-6">
-  <!-- pr-12: spazio per l'interruttore del tema fisso in alto a destra -->
-  <header class="flex flex-wrap items-center justify-between gap-3 pr-12">
-    <h1 class="text-3xl font-black">Lobby 🎈</h1>
+  <!-- pr-24: spazio per i controlli fissi in alto a destra (lingua + tema) -->
+  <header class="flex flex-wrap items-center justify-between gap-3 pr-24">
+    <h1 class="text-3xl font-black">{{ 'lobby.title' | transloco }}</h1>
     <button matButton="tonal" (click)="copyLink()">
       <mat-icon>content_copy</mat-icon>
-      Copia link di invito
+      {{ 'lobby.copyLink' | transloco }}
     </button>
   </header>
 
   <div class="flex flex-col md:flex-row gap-6 items-start">
     <!-- Parametri: a sinistra su desktop, sopra su mobile. Modificabili solo dall'host. -->
     <section class="sp-card flex-1 w-full">
-      <h2 class="text-lg font-bold mb-4">Parametri della partita</h2>
+      <h2 class="text-lg font-bold mb-4">{{ 'lobby.paramsTitle' | transloco }}</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
         <mat-form-field appearance="outline">
-          <mat-label>Round</mat-label>
+          <mat-label>{{ 'lobby.rounds' | transloco }}</mat-label>
           <input
             matInput
             type="number"
@@ -26,7 +26,7 @@
           />
         </mat-form-field>
         <mat-form-field appearance="outline">
-          <mat-label>Secondi per turno</mat-label>
+          <mat-label>{{ 'lobby.turnSeconds' | transloco }}</mat-label>
           <input
             matInput
             type="number"
@@ -38,7 +38,7 @@
           />
         </mat-form-field>
         <mat-form-field appearance="outline">
-          <mat-label>Caratteri minimi</mat-label>
+          <mat-label>{{ 'lobby.minChars' | transloco }}</mat-label>
           <input
             matInput
             type="number"
@@ -50,7 +50,7 @@
           />
         </mat-form-field>
         <mat-form-field appearance="outline">
-          <mat-label>Caratteri massimi</mat-label>
+          <mat-label>{{ 'lobby.maxChars' | transloco }}</mat-label>
           <input
             matInput
             type="number"
@@ -63,7 +63,7 @@
         </mat-form-field>
         <div class="sm:col-span-2 flex items-center gap-3">
           <mat-form-field appearance="outline" class="flex-1">
-            <mat-label>Paragrafi precedenti visibili</mat-label>
+            <mat-label>{{ 'lobby.visibleParagraphs' | transloco }}</mat-label>
             <input
               matInput
               type="number"
@@ -79,7 +79,7 @@
             (change)="toggleAllVisible($event.checked)"
             [disabled]="!store.isHost()"
           >
-            Tutti
+            {{ 'lobby.all' | transloco }}
           </mat-checkbox>
         </div>
       </div>
@@ -87,7 +87,9 @@
 
     <!-- Elenco giocatori: a destra su desktop, sotto su mobile. -->
     <section class="sp-card w-full md:w-72">
-      <h2 class="text-lg font-bold mb-4">Giocatori ({{ store.players().length }} / 16)</h2>
+      <h2 class="text-lg font-bold mb-4">
+        {{ 'lobby.players' | transloco: { count: store.players().length, max: maxPlayers } }}
+      </h2>
       <ul class="flex flex-col gap-2">
         @for (player of store.players(); track player.id) {
           <li class="flex items-center gap-2">
@@ -96,7 +98,7 @@
             </mat-icon>
             <span class="font-medium">{{ player.nickname }}</span>
             @if (player.id === store.myId()) {
-              <span class="text-sm opacity-60">(tu)</span>
+              <span class="text-sm opacity-60">{{ 'lobby.you' | transloco }}</span>
             }
           </li>
         }
@@ -113,13 +115,15 @@
         [disabled]="!canStart()"
       >
         <mat-icon>play_arrow</mat-icon>
-        Inizia la partita
+        {{ 'lobby.start' | transloco }}
       </button>
       @if (!canStart()) {
-        <p class="text-sm opacity-60">Servono almeno {{ minPlayers }} giocatori per iniziare.</p>
+        <p class="text-sm opacity-60">
+          {{ 'lobby.needPlayers' | transloco: { min: minPlayers } }}
+        </p>
       }
     </div>
   } @else {
-    <p class="text-center opacity-60">In attesa che l'host avvii la partita…</p>
+    <p class="text-center opacity-60">{{ 'lobby.waitingHost' | transloco }}</p>
   }
 </div>

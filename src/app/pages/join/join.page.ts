@@ -6,40 +6,20 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 
-import { NICKNAME_MAX_LENGTH } from '../../core/models';
+import { LanguageService } from '../../core/language.service';
+import { MAX_PLAYERS, NICKNAME_MAX_LENGTH } from '../../core/models';
 import type { JoinError } from '../../core/models';
 import { randomNickname } from '../../core/nickname';
 import { isValidRoomId } from '../../core/room-id';
 import { SessionService } from '../../core/session.service';
 
-interface ErrorInfo {
-  icon: string;
-  title: string;
-  detail: string;
-}
-
-const ERROR_INFO: Record<JoinError, ErrorInfo> = {
-  'not-found': {
-    icon: 'search_off',
-    title: 'Partita non trovata',
-    detail: "Nessuna risposta dall'host: controlla il link o chiedi un nuovo invito.",
-  },
-  started: {
-    icon: 'sports_score',
-    title: 'Partita già iniziata',
-    detail: 'Questa partita è già in corso: non è più possibile entrare.',
-  },
-  full: {
-    icon: 'group_off',
-    title: 'Partita piena',
-    detail: 'La lobby ha già raggiunto i 16 giocatori.',
-  },
-  connect: {
-    icon: 'wifi_off',
-    title: 'Impossibile connettersi',
-    detail: "La connessione con l'host non si è stabilita: la tua rete potrebbe bloccare WebRTC.",
-  },
+const ERROR_UI: Record<JoinError, { icon: string; key: string }> = {
+  'not-found': { icon: 'search_off', key: 'notFound' },
+  started: { icon: 'sports_score', key: 'started' },
+  full: { icon: 'group_off', key: 'full' },
+  connect: { icon: 'wifi_off', key: 'connect' },
 };
 
 /** Schermata Invito: raggiunta tramite il link di invito. */
@@ -53,20 +33,23 @@ const ERROR_INFO: Record<JoinError, ErrorInfo> = {
     MatInputModule,
     MatProgressSpinnerModule,
     RouterLink,
+    TranslocoPipe,
   ],
   templateUrl: './join.page.html',
 })
 export class JoinPage {
   private readonly session = inject(SessionService);
   private readonly router = inject(Router);
+  private readonly lang = inject(LanguageService);
 
-  protected readonly nickname = signal(randomNickname());
+  protected readonly nickname = signal(randomNickname(this.lang.current()));
   protected readonly nicknameMaxLength = NICKNAME_MAX_LENGTH;
+  protected readonly maxPlayers = MAX_PLAYERS;
   protected readonly busy = signal(false);
   protected readonly error = signal<JoinError | null>(null);
-  protected readonly errorInfo = computed(() => {
+  protected readonly errorUi = computed(() => {
     const error = this.error();
-    return error == null ? null : ERROR_INFO[error];
+    return error == null ? null : ERROR_UI[error];
   });
 
   private readonly roomId: string | null;

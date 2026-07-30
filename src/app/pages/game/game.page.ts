@@ -1,6 +1,7 @@
 import { Component, effect, inject } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
 
 import { GameStore } from '../../core/game-store';
 import { SessionService } from '../../core/session.service';
@@ -41,16 +42,17 @@ export class GamePage {
 
   private readonly router = inject(Router);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly transloco = inject(TranslocoService);
 
   constructor() {
     // Partita terminata (caduta dell'host o della connessione):
     // avviso e ritorno alla Schermata Host.
     effect(() => {
       if (this.store.status() === 'ended') {
-        const message = this.store.endMessage() ?? 'La partita è terminata';
+        const messageKey = this.store.endMessage() ?? 'game.ended';
         this.session.leave();
         void this.router.navigateByUrl('/');
-        this.snackBar.open(message, 'OK', { duration: 8000 });
+        this.snackBar.open(this.transloco.translate(messageKey), 'OK', { duration: 8000 });
       }
     });
   }

@@ -4,7 +4,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { TranslocoPipe } from '@jsverse/transloco';
 
+import { nicknameOf } from '../../core/export';
 import { GameStore } from '../../core/game-store';
 import { SessionService } from '../../core/session.service';
 import { TimerComponent } from '../../ui/timer';
@@ -19,6 +21,7 @@ import { TimerComponent } from '../../ui/timer';
     MatIconModule,
     MatInputModule,
     TimerComponent,
+    TranslocoPipe,
   ],
   templateUrl: './write-view.html',
 })
@@ -30,6 +33,12 @@ export class WriteView {
 
   protected readonly minChars = computed(() => this.store.params()?.minChars ?? 0);
   protected readonly maxChars = computed(() => this.store.params()?.maxChars ?? 200);
+
+  /** Nickname di chi ha iniziato la storia assegnata (per il titolo localizzato). */
+  protected readonly starterName = computed(() => {
+    const story = this.store.myStory();
+    return story ? nicknameOf(this.store.players(), story.starterId) : '';
+  });
 
   /** Gli ultimi k paragrafi della storia assegnata (parametro «visibili»). */
   protected readonly visibleParagraphs = computed(() => {

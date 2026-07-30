@@ -151,13 +151,10 @@ export class HostEngine {
       return;
     }
     this.state.circle = shuffled(this.state.players.map(p => p.id));
+    // Il titolo della storia («La storia di X») è derivato client-side dallo
+    // starterId, così ogni giocatore lo vede nella propria lingua.
     this.state.stories = this.state.circle.map(
-      (starterId, index): Story => ({
-        index,
-        starterId,
-        title: `La storia di ${this.nicknameOf(starterId)}`,
-        paragraphs: [],
-      }),
+      (starterId, index): Story => ({ index, starterId, paragraphs: [] }),
     );
     this.beginRound(1);
   }
@@ -278,10 +275,6 @@ export class HostEngine {
         PARAM_LIMITS.rounds.max,
       );
     }
-  }
-
-  private nicknameOf(playerId: string): string {
-    return this.state.players.find(p => p.id === playerId)?.nickname ?? '?';
   }
 
   private clearTimer(): void {

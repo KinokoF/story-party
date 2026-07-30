@@ -67,12 +67,17 @@ body {
   color: light-dark(#dc2626, #f87171);
 }
 
-// Interruttore del tema, fisso in alto a destra su ogni schermata.
-.sp-theme-toggle {
+// Angolo fisso in alto a destra: selettore lingua e interruttore del tema.
+.sp-corner {
   position: fixed;
   top: 0.75rem;
   right: 0.75rem;
   z-index: 50;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sp-corner-btn {
   width: 2.5rem;
   height: 2.5rem;
   display: grid;

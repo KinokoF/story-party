@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 import { GameStore } from '../../core/game-store';
 import { TimerComponent } from '../../ui/timer';
@@ -7,7 +8,7 @@ import { TimerComponent } from '../../ui/timer';
 /** Schermata Attesa: mostrata a chi ha già inviato, finché il round non termina. */
 @Component({
   selector: 'sp-wait',
-  imports: [MatIconModule, TimerComponent],
+  imports: [MatIconModule, TimerComponent, TranslocoPipe],
   templateUrl: './wait-view.html',
 })
 export class WaitView {

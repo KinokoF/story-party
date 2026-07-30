@@ -53,7 +53,6 @@ export interface Paragraph {
 export interface Story {
   index: number;
   starterId: string;
-  title: string;
   paragraphs: Paragraph[];
 }
 

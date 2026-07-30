@@ -1,12 +1,15 @@
 <div class="min-h-dvh max-w-xl mx-auto p-4 md:p-6 flex flex-col items-center gap-6">
-  <!-- pr-12: spazio per l'interruttore del tema fisso in alto a destra -->
-  <header class="w-full flex items-start justify-between gap-3 pr-12">
+  <!-- pr-24: spazio per i controlli fissi in alto a destra (lingua + tema) -->
+  <header class="w-full flex items-start justify-between gap-3 pr-24">
     <div>
       <div class="text-sm opacity-60">
-        Round {{ store.room()?.round }} di {{ store.params()?.rounds }}
+        {{
+          'game.round'
+            | transloco: { round: store.room()?.round, total: store.params()?.rounds }
+        }}
       </div>
-      <h2 class="text-xl md:text-2xl font-black">Paragrafo inviato! 🎉</h2>
-      <p class="opacity-60">In attesa degli altri scrittori…</p>
+      <h2 class="text-xl md:text-2xl font-black">{{ 'wait.sent' | transloco }}</h2>
+      <p class="opacity-60">{{ 'wait.waitingOthers' | transloco }}</p>
     </div>
     <sp-timer [deadline]="store.localDeadline()" />
   </header>
@@ -15,36 +18,40 @@
     <section class="sp-card">
       <h3 class="font-bold flex items-center gap-1.5 mb-3">
         <mat-icon class="text-green-600 dark:text-green-400">check_circle</mat-icon>
-        Hanno inviato
+        {{ 'wait.submitted' | transloco }}
       </h3>
       <ul class="flex flex-col gap-1.5">
         @for (player of submittedPlayers(); track player.id) {
           <li>
             {{ player.nickname }}
             @if (!player.connected) {
-              <span class="text-xs text-red-600 dark:text-red-400">(disconnesso)</span>
+              <span class="text-xs text-red-600 dark:text-red-400">
+                {{ 'wait.disconnected' | transloco }}
+              </span>
             }
           </li>
         } @empty {
-          <li class="opacity-50">Ancora nessuno…</li>
+          <li class="opacity-50">{{ 'wait.nobodyYet' | transloco }}</li>
         }
       </ul>
     </section>
     <section class="sp-card">
       <h3 class="font-bold flex items-center gap-1.5 mb-3">
         <mat-icon class="text-[color:var(--mat-sys-primary)]">edit</mat-icon>
-        Stanno scrivendo
+        {{ 'wait.writing' | transloco }}
       </h3>
       <ul class="flex flex-col gap-1.5">
         @for (player of pendingPlayers(); track player.id) {
           <li>
             {{ player.nickname }}
             @if (!player.connected) {
-              <span class="text-xs text-red-600 dark:text-red-400">(disconnesso)</span>
+              <span class="text-xs text-red-600 dark:text-red-400">
+                {{ 'wait.disconnected' | transloco }}
+              </span>
             }
           </li>
         } @empty {
-          <li class="opacity-50">Nessuno: si parte!</li>
+          <li class="opacity-50">{{ 'wait.allReady' | transloco }}</li>
         }
       </ul>
     </section>

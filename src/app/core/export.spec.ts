@@ -13,20 +13,19 @@ describe('storyToTxt', () => {
     const story: Story = {
       index: 0,
       starterId: 'a',
-      title: 'La storia di Anna',
       paragraphs: [
         { authorId: 'a', round: 1, text: 'Primo paragrafo.' },
         { authorId: 'b', round: 2, text: 'Secondo paragrafo.' },
       ],
     };
-    expect(storyToTxt(story, players)).toBe(
+    expect(storyToTxt(story, players, 'La storia di Anna')).toBe(
       'La storia di Anna\n\nAnna:\nPrimo paragrafo.\n\nBruno:\nSecondo paragrafo.',
     );
   });
 
   it('una storia senza paragrafi produce il solo titolo', () => {
-    const story: Story = { index: 0, starterId: 'a', title: 'La storia di Anna', paragraphs: [] };
-    expect(storyToTxt(story, players)).toBe('La storia di Anna');
+    const story: Story = { index: 0, starterId: 'a', paragraphs: [] };
+    expect(storyToTxt(story, players, 'La storia di Anna')).toBe('La storia di Anna');
   });
 });
 

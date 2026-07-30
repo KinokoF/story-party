@@ -5,7 +5,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 
+import { LanguageService } from '../../core/language.service';
 import { NICKNAME_MAX_LENGTH } from '../../core/models';
 import { randomNickname } from '../../core/nickname';
 import { SessionService } from '../../core/session.service';
@@ -13,14 +15,22 @@ import { SessionService } from '../../core/session.service';
 /** Schermata Host: la pagina iniziale dell'app. */
 @Component({
   selector: 'sp-home',
-  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule],
+  imports: [
+    FormsModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
+    TranslocoPipe,
+  ],
   templateUrl: './home.page.html',
 })
 export class HomePage {
   private readonly session = inject(SessionService);
   private readonly router = inject(Router);
+  private readonly lang = inject(LanguageService);
 
-  protected readonly nickname = signal(randomNickname());
+  protected readonly nickname = signal(randomNickname(this.lang.current()));
   protected readonly nicknameMaxLength = NICKNAME_MAX_LENGTH;
 
   constructor() {

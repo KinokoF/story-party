@@ -5,9 +5,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 import { GameStore } from '../../core/game-store';
-import { MIN_PLAYERS, PARAM_LIMITS } from '../../core/models';
+import { MAX_PLAYERS, MIN_PLAYERS, PARAM_LIMITS } from '../../core/models';
 import { SessionService } from '../../core/session.service';
 
 /** Schermata Lobby: parametri (host), elenco giocatori, link di invito. */
@@ -19,6 +20,7 @@ import { SessionService } from '../../core/session.service';
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
+    TranslocoPipe,
   ],
   templateUrl: './lobby-view.html',
 })
@@ -26,9 +28,11 @@ export class LobbyView {
   protected readonly store = inject(GameStore);
   protected readonly session = inject(SessionService);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly transloco = inject(TranslocoService);
 
   protected readonly limits = PARAM_LIMITS;
   protected readonly minPlayers = MIN_PLAYERS;
+  protected readonly maxPlayers = MAX_PLAYERS;
 
   protected readonly allVisible = computed(() => this.store.params()?.visibleParagraphs === 'all');
   protected readonly visibleCount = computed(() => {
@@ -38,9 +42,11 @@ export class LobbyView {
   protected readonly canStart = computed(() => this.store.players().length >= MIN_PLAYERS);
 
   protected copyLink(): void {
-    void navigator.clipboard
-      .writeText(this.session.inviteLink)
-      .then(() => this.snackBar.open('Link di invito copiato!', undefined, { duration: 3000 }));
+    void navigator.clipboard.writeText(this.session.inviteLink).then(() =>
+      this.snackBar.open(this.transloco.translate('lobby.linkCopied'), undefined, {
+        duration: 3000,
+      }),
+    );
   }
 
   // I setter risincronizzano l'input col valore clampato dal motore: se il

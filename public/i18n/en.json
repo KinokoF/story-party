@@ -1,0 +1,93 @@
+{
+  "app": {
+    "theme": "Theme: {{mode}}",
+    "themeModes": {
+      "auto": "auto",
+      "light": "light",
+      "dark": "dark"
+    },
+    "language": "Language: English"
+  },
+  "home": {
+    "tagline": "Write absurd stories, together.",
+    "nickname": "Your nickname",
+    "host": "Host a game"
+  },
+  "join": {
+    "invited": "You've been invited to a game!",
+    "connecting": "Joining the game…",
+    "join": "Join the game",
+    "backHome": "Back to home",
+    "errors": {
+      "notFound": {
+        "title": "Game not found",
+        "detail": "No response from the host: check the link or ask for a new invite."
+      },
+      "started": {
+        "title": "Game already started",
+        "detail": "This game is already in progress: it's no longer possible to join."
+      },
+      "full": {
+        "title": "Game full",
+        "detail": "The lobby has already reached {{max}} players."
+      },
+      "connect": {
+        "title": "Unable to connect",
+        "detail": "The connection to the host could not be established: your network may be blocking WebRTC."
+      }
+    }
+  },
+  "lobby": {
+    "title": "Lobby 🎈",
+    "copyLink": "Copy invite link",
+    "linkCopied": "Invite link copied!",
+    "paramsTitle": "Game settings",
+    "rounds": "Rounds",
+    "turnSeconds": "Seconds per turn",
+    "minChars": "Minimum characters",
+    "maxChars": "Maximum characters",
+    "visibleParagraphs": "Visible previous paragraphs",
+    "all": "All",
+    "players": "Players ({{count}} / {{max}})",
+    "you": "(you)",
+    "start": "Start the game",
+    "needPlayers": "At least {{min}} players are needed to start.",
+    "waitingHost": "Waiting for the host to start the game…"
+  },
+  "game": {
+    "round": "Round {{round}} of {{total}}",
+    "storyTitle": "{{name}}'s story",
+    "emptyStory": "This story ended up with no paragraphs.",
+    "ended": "The game has ended",
+    "connectionLost": "Connection lost: the game has ended"
+  },
+  "write": {
+    "invite": "✨ This story is yours to invent: write the first paragraph!",
+    "yourParagraph": "Your paragraph",
+    "minChars": "Minimum {{min}} characters",
+    "send": "Send paragraph",
+    "emptyHint": "Sending nothing makes the story skip this turn."
+  },
+  "wait": {
+    "sent": "Paragraph sent! 🎉",
+    "waitingOthers": "Waiting for the other writers…",
+    "submitted": "Already sent",
+    "writing": "Still writing",
+    "disconnected": "(disconnected)",
+    "nobodyYet": "No one yet…",
+    "allReady": "No one left: here we go!"
+  },
+  "story": {
+    "counter": "Story {{n}} of {{total}} 📖",
+    "nextParagraph": "Next paragraph",
+    "nextStory": "Next story",
+    "goRecap": "Go to the recap",
+    "hostReading": "The host is reading the story… 🎙️"
+  },
+  "recap": {
+    "title": "Your stories 🎉",
+    "exportTxt": "Export story (.txt)",
+    "exportZip": "Export all (.zip)",
+    "home": "Back to home"
+  }
+}

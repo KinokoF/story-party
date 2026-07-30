@@ -4,11 +4,13 @@ import { NICKNAME_MAX_LENGTH } from './models';
 import { dedupNickname, randomNickname, sanitizeNickname } from './nickname';
 
 describe('randomNickname', () => {
-  it('genera nickname non vuoti entro la lunghezza massima', () => {
-    for (let i = 0; i < 200; i++) {
-      const nickname = randomNickname();
-      expect(nickname.length).toBeGreaterThan(0);
-      expect(nickname.length).toBeLessThanOrEqual(NICKNAME_MAX_LENGTH);
+  it('genera nickname non vuoti entro la lunghezza massima, in entrambe le lingue', () => {
+    for (const lang of ['it', 'en'] as const) {
+      for (let i = 0; i < 200; i++) {
+        const nickname = randomNickname(lang);
+        expect(nickname.length).toBeGreaterThan(0);
+        expect(nickname.length).toBeLessThanOrEqual(NICKNAME_MAX_LENGTH);
+      }
     }
   });
 });

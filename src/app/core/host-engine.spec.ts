@@ -99,7 +99,7 @@ describe('avvio della partita', () => {
     expect(last().phase).toBe('lobby');
   });
 
-  it('al round 1 ognuno inizia la propria storia, con titolo dal nickname', () => {
+  it('al round 1 ognuno inizia la propria storia', () => {
     const ctx = startedGame(2);
     const state = ctx.last();
     expect(state.phase).toBe('writing');
@@ -108,7 +108,6 @@ describe('avvio della partita', () => {
     for (const player of state.players) {
       const story = state.stories[state.assignments[player.id]];
       expect(story.starterId).toBe(player.id);
-      expect(story.title).toBe(`La storia di ${player.nickname}`);
     }
   });
 });

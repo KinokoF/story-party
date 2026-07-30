@@ -193,7 +193,8 @@ export class SessionService {
       // Le storie complete sono già arrivate: si prosegue in locale.
       this.store.switchToLocalRecap();
     } else {
-      this.store.endSession('Connessione persa: la partita è terminata');
+      // Chiave di traduzione: il messaggio è tradotto al momento della visualizzazione.
+      this.store.endSession('game.connectionLost');
     }
   }
 }

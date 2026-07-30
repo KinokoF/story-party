@@ -1,0 +1,93 @@
+{
+  "app": {
+    "theme": "Tema: {{mode}}",
+    "themeModes": {
+      "auto": "automatico",
+      "light": "chiaro",
+      "dark": "scuro"
+    },
+    "language": "Lingua: italiano"
+  },
+  "home": {
+    "tagline": "Scrivete storie assurde, insieme.",
+    "nickname": "Il tuo nickname",
+    "host": "Hosta una partita"
+  },
+  "join": {
+    "invited": "Sei stato invitato a una partita!",
+    "connecting": "Connessione alla partita…",
+    "join": "Partecipa alla partita",
+    "backHome": "Torna alla home",
+    "errors": {
+      "notFound": {
+        "title": "Partita non trovata",
+        "detail": "Nessuna risposta dall'host: controlla il link o chiedi un nuovo invito."
+      },
+      "started": {
+        "title": "Partita già iniziata",
+        "detail": "Questa partita è già in corso: non è più possibile entrare."
+      },
+      "full": {
+        "title": "Partita piena",
+        "detail": "La lobby ha già raggiunto i {{max}} giocatori."
+      },
+      "connect": {
+        "title": "Impossibile connettersi",
+        "detail": "La connessione con l'host non si è stabilita: la tua rete potrebbe bloccare WebRTC."
+      }
+    }
+  },
+  "lobby": {
+    "title": "Lobby 🎈",
+    "copyLink": "Copia link di invito",
+    "linkCopied": "Link di invito copiato!",
+    "paramsTitle": "Parametri della partita",
+    "rounds": "Round",
+    "turnSeconds": "Secondi per turno",
+    "minChars": "Caratteri minimi",
+    "maxChars": "Caratteri massimi",
+    "visibleParagraphs": "Paragrafi precedenti visibili",
+    "all": "Tutti",
+    "players": "Giocatori ({{count}} / {{max}})",
+    "you": "(tu)",
+    "start": "Inizia la partita",
+    "needPlayers": "Servono almeno {{min}} giocatori per iniziare.",
+    "waitingHost": "In attesa che l'host avvii la partita…"
+  },
+  "game": {
+    "round": "Round {{round}} di {{total}}",
+    "storyTitle": "La storia di {{name}}",
+    "emptyStory": "Questa storia è rimasta senza paragrafi.",
+    "ended": "La partita è terminata",
+    "connectionLost": "Connessione persa: la partita è terminata"
+  },
+  "write": {
+    "invite": "✨ Questa storia è tutta da inventare: scrivi il primo paragrafo!",
+    "yourParagraph": "Il tuo paragrafo",
+    "minChars": "Minimo {{min}} caratteri",
+    "send": "Invia paragrafo",
+    "emptyHint": "Inviare senza testo fa saltare il turno alla storia."
+  },
+  "wait": {
+    "sent": "Paragrafo inviato! 🎉",
+    "waitingOthers": "In attesa degli altri scrittori…",
+    "submitted": "Hanno inviato",
+    "writing": "Stanno scrivendo",
+    "disconnected": "(disconnesso)",
+    "nobodyYet": "Ancora nessuno…",
+    "allReady": "Nessuno: si parte!"
+  },
+  "story": {
+    "counter": "Storia {{n}} di {{total}} 📖",
+    "nextParagraph": "Prossimo paragrafo",
+    "nextStory": "Prossima storia",
+    "goRecap": "Vai al riepilogo",
+    "hostReading": "L'host sta leggendo la storia… 🎙️"
+  },
+  "recap": {
+    "title": "Le vostre storie 🎉",
+    "exportTxt": "Esporta storia (.txt)",
+    "exportZip": "Esporta tutte (.zip)",
+    "home": "Torna alla home"
+  }
+}
