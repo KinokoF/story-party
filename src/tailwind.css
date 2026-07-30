@@ -1,1 +1,5 @@
 @import 'tailwindcss';
+
+/* La variante dark: segue il tema applicato da ThemeService (data-theme sul root),
+   non il solo prefers-color-scheme, così rispetta anche la forzatura manuale. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));

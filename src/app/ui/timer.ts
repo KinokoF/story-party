@@ -7,8 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
   imports: [MatIconModule],
   template: `
     <div
-      class="flex items-center gap-1.5 rounded-full bg-white/80 px-4 py-1.5 shadow"
-      [class.text-red-600]="seconds() <= 10"
+      class="sp-pill flex items-center gap-1.5 rounded-full px-4 py-1.5 shadow"
+      [class.sp-timer-low]="seconds() <= 10"
     >
       <mat-icon>timer</mat-icon>
       <span class="text-xl font-bold tabular-nums">{{ display() }}</span>

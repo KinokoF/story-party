@@ -8,7 +8,7 @@
 
   @if (errorInfo(); as info) {
     <section class="sp-card w-full max-w-sm flex flex-col items-center gap-3 text-center">
-      <mat-icon class="scale-150 text-red-600">{{ info.icon }}</mat-icon>
+      <mat-icon class="scale-150 text-red-600 dark:text-red-400">{{ info.icon }}</mat-icon>
       <h2 class="text-xl font-bold">{{ info.title }}</h2>
       <p class="opacity-70">{{ info.detail }}</p>
       <a matButton="filled" routerLink="/">

@@ -81,6 +81,8 @@ Tutti i giocatori accedono al riepilogo, dove possono rileggere ogni storia ed e
 
 Lo stile è moderno, informale e giocoso. L'interfaccia è solo in italiano (nessuna i18n) e pienamente responsive, mobile-first: il gioco deve essere comodo da telefono. I layout a colonne affiancate valgono da tablet/desktop in su; su mobile gli stessi blocchi si impilano verticalmente.
 
+L'interfaccia supporta tema chiaro e scuro: di default segue le preferenze di sistema, con un interruttore (visibile su ogni schermata) per forzare chiaro o scuro; la scelta è salvata in locale sul dispositivo.
+
 I nickname random prepopolati sono combinazioni buffe in italiano (es. «TassoBirichino», «FenicotteroFilosofo»). Un nickname non può essere vuoto (i bottoni di conferma sono disabilitati) e ha una lunghezza massima di 20 caratteri.
 
 ### Schermata Host
