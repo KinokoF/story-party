@@ -1,0 +1,124 @@
+<div class="min-h-dvh max-w-4xl mx-auto p-4 md:p-8 flex flex-col gap-6">
+  <header class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-3xl font-black">Lobby 🎈</h1>
+    <button matButton="tonal" (click)="copyLink()">
+      <mat-icon>content_copy</mat-icon>
+      Copia link di invito
+    </button>
+  </header>
+
+  <div class="flex flex-col md:flex-row gap-6 items-start">
+    <!-- Parametri: a sinistra su desktop, sopra su mobile. Modificabili solo dall'host. -->
+    <section class="sp-card flex-1 w-full">
+      <h2 class="text-lg font-bold mb-4">Parametri della partita</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+        <mat-form-field appearance="outline">
+          <mat-label>Round</mat-label>
+          <input
+            matInput
+            type="number"
+            [min]="limits.rounds.min"
+            [max]="limits.rounds.max"
+            [value]="store.params()?.rounds"
+            (change)="setRounds($any($event.target))"
+            [disabled]="!store.isHost()"
+          />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Secondi per turno</mat-label>
+          <input
+            matInput
+            type="number"
+            [min]="limits.turnSeconds.min"
+            [max]="limits.turnSeconds.max"
+            [value]="store.params()?.turnSeconds"
+            (change)="setTurnSeconds($any($event.target))"
+            [disabled]="!store.isHost()"
+          />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Caratteri minimi</mat-label>
+          <input
+            matInput
+            type="number"
+            [min]="limits.minChars.min"
+            [max]="limits.minChars.max"
+            [value]="store.params()?.minChars"
+            (change)="setMinChars($any($event.target))"
+            [disabled]="!store.isHost()"
+          />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Caratteri massimi</mat-label>
+          <input
+            matInput
+            type="number"
+            [min]="limits.maxChars.min"
+            [max]="limits.maxChars.max"
+            [value]="store.params()?.maxChars"
+            (change)="setMaxChars($any($event.target))"
+            [disabled]="!store.isHost()"
+          />
+        </mat-form-field>
+        <div class="sm:col-span-2 flex items-center gap-3">
+          <mat-form-field appearance="outline" class="flex-1">
+            <mat-label>Paragrafi precedenti visibili</mat-label>
+            <input
+              matInput
+              type="number"
+              [min]="limits.visibleParagraphs.min"
+              [max]="limits.visibleParagraphs.max"
+              [value]="visibleCount() ?? ''"
+              (change)="setVisibleParagraphs($any($event.target))"
+              [disabled]="!store.isHost() || allVisible()"
+            />
+          </mat-form-field>
+          <mat-checkbox
+            [checked]="allVisible()"
+            (change)="toggleAllVisible($event.checked)"
+            [disabled]="!store.isHost()"
+          >
+            Tutti
+          </mat-checkbox>
+        </div>
+      </div>
+    </section>
+
+    <!-- Elenco giocatori: a destra su desktop, sotto su mobile. -->
+    <section class="sp-card w-full md:w-72">
+      <h2 class="text-lg font-bold mb-4">Giocatori ({{ store.players().length }} / 16)</h2>
+      <ul class="flex flex-col gap-2">
+        @for (player of store.players(); track player.id) {
+          <li class="flex items-center gap-2">
+            <mat-icon [class.text-amber-500]="player.id === store.room()?.hostId">
+              {{ player.id === store.room()?.hostId ? 'star' : 'person' }}
+            </mat-icon>
+            <span class="font-medium">{{ player.nickname }}</span>
+            @if (player.id === store.myId()) {
+              <span class="text-sm opacity-60">(tu)</span>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+
+  @if (store.isHost()) {
+    <div class="flex flex-col items-center gap-2">
+      <button
+        matButton="filled"
+        class="!px-8 !py-2"
+        (click)="session.startGame()"
+        [disabled]="!canStart()"
+      >
+        <mat-icon>play_arrow</mat-icon>
+        Inizia la partita
+      </button>
+      @if (!canStart()) {
+        <p class="text-sm opacity-60">Servono almeno {{ minPlayers }} giocatori per iniziare.</p>
+      }
+    </div>
+  } @else {
+    <p class="text-center opacity-60">In attesa che l'host avvii la partita…</p>
+  }
+</div>

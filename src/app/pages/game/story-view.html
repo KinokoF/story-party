@@ -1,0 +1,32 @@
+<div class="min-h-dvh max-w-2xl mx-auto p-4 md:p-6 flex flex-col gap-4">
+  <header>
+    <div class="text-sm opacity-60">Storia {{ storyNumber() }} di {{ storyCount() }} 📖</div>
+    <h2 class="text-2xl md:text-3xl font-black break-words">{{ store.readingStory()?.title }}</h2>
+  </header>
+
+  @if (storyIsEmpty()) {
+    <div class="sp-card text-center opacity-70">Questa storia è rimasta senza paragrafi.</div>
+  } @else {
+    <div class="flex flex-col gap-3">
+      @for (paragraph of revealedParagraphs(); track $index) {
+        <div class="sp-card !py-3">
+          <div class="text-xs font-bold text-[color:var(--mat-sys-primary)] mb-1">
+            {{ authorOf(paragraph.authorId) }}
+          </div>
+          <p class="whitespace-pre-wrap break-words">{{ paragraph.text }}</p>
+        </div>
+      }
+    </div>
+  }
+
+  <div class="mt-auto pb-4 flex justify-center">
+    @if (store.isHost()) {
+      <button matButton="filled" class="!px-8" (click)="session.readingNext()">
+        <mat-icon>auto_stories</mat-icon>
+        {{ buttonLabel() }}
+      </button>
+    } @else {
+      <p class="opacity-60">L'host sta leggendo la storia… 🎙️</p>
+    }
+  </div>
+</div>

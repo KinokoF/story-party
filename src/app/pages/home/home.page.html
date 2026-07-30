@@ -1,0 +1,25 @@
+<div class="min-h-dvh flex flex-col items-center justify-center gap-10 p-6">
+  <header class="text-center">
+    <h1 class="text-5xl md:text-6xl font-black tracking-tight">
+      Story<span class="text-[color:var(--mat-sys-primary)]">Party</span> ✍️
+    </h1>
+    <p class="mt-3 text-lg opacity-70">Scrivete storie assurde, insieme.</p>
+  </header>
+
+  <section class="sp-card w-full max-w-sm flex flex-col gap-4">
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Il tuo nickname</mat-label>
+      <input
+        matInput
+        [ngModel]="nickname()"
+        (ngModelChange)="nickname.set($event)"
+        [maxlength]="nicknameMaxLength"
+        required
+      />
+    </mat-form-field>
+    <button matButton="filled" (click)="host()" [disabled]="!nickname().trim()">
+      <mat-icon>celebration</mat-icon>
+      Hosta una partita
+    </button>
+  </section>
+</div>

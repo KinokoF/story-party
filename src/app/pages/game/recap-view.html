@@ -1,0 +1,48 @@
+<div class="min-h-dvh max-w-2xl mx-auto p-4 md:p-6 flex flex-col gap-4">
+  <h2 class="text-2xl md:text-3xl font-black text-center">Le vostre storie 🎉</h2>
+
+  <!-- Menù orizzontale per cambiare storia -->
+  <nav class="flex gap-2 overflow-x-auto pb-2">
+    @for (story of stories(); track story.index; let i = $index) {
+      <button
+        class="sp-chip"
+        [class.sp-chip-active]="i === selectedIndex()"
+        (click)="selectedIndex.set(i)"
+      >
+        {{ story.title }}
+      </button>
+    }
+  </nav>
+
+  @if (selected(); as story) {
+    <section class="sp-card flex flex-col gap-3">
+      <h3 class="text-xl font-bold break-words">{{ story.title }}</h3>
+      @if (story.paragraphs.length === 0) {
+        <p class="opacity-60">Questa storia è rimasta senza paragrafi.</p>
+      }
+      @for (paragraph of story.paragraphs; track $index) {
+        <div>
+          <div class="text-xs font-bold text-[color:var(--mat-sys-primary)] mb-1">
+            {{ authorOf(paragraph.authorId) }}
+          </div>
+          <p class="whitespace-pre-wrap break-words">{{ paragraph.text }}</p>
+        </div>
+      }
+    </section>
+  }
+
+  <div class="flex flex-wrap gap-2 justify-center pb-6">
+    <button matButton="outlined" (click)="exportSelected()">
+      <mat-icon>download</mat-icon>
+      Esporta storia (.txt)
+    </button>
+    <button matButton="outlined" (click)="exportAll()">
+      <mat-icon>folder_zip</mat-icon>
+      Esporta tutte (.zip)
+    </button>
+    <button matButton="filled" (click)="goHome()">
+      <mat-icon>home</mat-icon>
+      Torna alla home
+    </button>
+  </div>
+</div>
