@@ -142,7 +142,8 @@ La pagina si compone di:
 - La storia selezionata per intero, con il nickname dell'autore accanto a ogni paragrafo
 - Un bottone per esportare la storia (formato txt)
 - Un bottone per esportare tutte le storie (formato zip)
-- Un bottone per tornare alla Schermata Host (per iniziare una nuova partita)
+- Un bottone per tornare alla lobby (visibile solo all'host): riporta tutti i giocatori connessi in lobby per una nuova partita con gli stessi parametri; i giocatori disconnessi vengono rimossi e il link di invito torna a funzionare
+- Un bottone per tornare alla Schermata Host (per iniziare una nuova partita da zero)
 
 ## Stack tecnologico
 

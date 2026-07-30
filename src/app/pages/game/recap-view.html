@@ -42,7 +42,13 @@
       <mat-icon>folder_zip</mat-icon>
       {{ 'recap.exportZip' | transloco }}
     </button>
-    <button matButton="filled" (click)="goHome()">
+    @if (store.isHost()) {
+      <button matButton="filled" (click)="backToLobby()">
+        <mat-icon>restart_alt</mat-icon>
+        {{ 'recap.backToLobby' | transloco }}
+      </button>
+    }
+    <button matButton="outlined" (click)="goHome()">
       <mat-icon>home</mat-icon>
       {{ 'recap.home' | transloco }}
     </button>

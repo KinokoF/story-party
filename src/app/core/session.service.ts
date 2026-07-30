@@ -177,6 +177,10 @@ export class SessionService {
     this.engine?.readingNext();
   }
 
+  backToLobby(): void {
+    this.engine?.backToLobby();
+  }
+
   leave(): void {
     this.cancelPendingJoin?.();
     this.cancelPendingJoin = null;

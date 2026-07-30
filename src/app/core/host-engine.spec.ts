@@ -220,6 +220,42 @@ describe('lettura e riepilogo', () => {
     expect(ctx.last().reading).toBeNull();
   });
 
+  it('dal riepilogo si torna in lobby: disconnessi rimossi, inviti riaperti, si rigioca', () => {
+    const ctx = startedGame(2); // 3 giocatori, 3 round di default
+    ctx.engine.peerLeft('g2');
+    for (let round = 1; round <= 3; round++) {
+      submitAll(ctx);
+    }
+    while (ctx.last().phase === 'reading') {
+      ctx.engine.readingNext();
+    }
+    expect(ctx.last().phase).toBe('recap');
+
+    ctx.engine.backToLobby();
+    const lobby = ctx.last();
+    expect(lobby.phase).toBe('lobby');
+    expect(lobby.players.map(p => p.id)).toEqual([HOST, 'g1']);
+    expect(lobby.round).toBe(0);
+    expect(lobby.stories).toHaveLength(0);
+    expect(lobby.circle).toHaveLength(0);
+    expect(lobby.reading).toBeNull();
+    expect(lobby.params.rounds).toBe(2); // il default segue i giocatori rimasti
+
+    // il link di invito torna a funzionare e si può giocare di nuovo
+    expect(ctx.engine.tryJoin('g3', 'Nuovo')).toEqual({ ok: true });
+    ctx.engine.startGame();
+    const rematch = ctx.last();
+    expect(rematch.phase).toBe('writing');
+    expect(rematch.round).toBe(1);
+    expect(rematch.stories).toHaveLength(3);
+  });
+
+  it('il ritorno in lobby non fa nulla fuori dal riepilogo', () => {
+    const ctx = startedGame(1);
+    ctx.engine.backToLobby();
+    expect(ctx.last().phase).toBe('writing');
+  });
+
   it('una storia senza paragrafi si salta con un solo click', () => {
     const ctx = startedGame(1);
     ctx.engine.peerLeft('g1'); // il round resta aperto: manca l'host

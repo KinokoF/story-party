@@ -45,6 +45,10 @@ export class RecapView {
     await exportAllZip(this.stories(), this.store.players(), story => this.titleOf(story));
   }
 
+  protected backToLobby(): void {
+    this.session.backToLobby();
+  }
+
   protected goHome(): void {
     this.session.leave();
     void this.router.navigateByUrl('/');

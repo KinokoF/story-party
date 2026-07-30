@@ -209,6 +209,29 @@ export class HostEngine {
     this.broadcast();
   }
 
+  /**
+   * Dal riepilogo si torna in lobby per una nuova partita con gli stessi
+   * parametri: i giocatori disconnessi vengono rimossi e il link di invito
+   * torna a funzionare (i join sono ammessi solo in fase lobby).
+   */
+  backToLobby(): void {
+    if (this.state.phase !== 'recap') {
+      return;
+    }
+    this.clearTimer();
+    this.deadlineTs = null;
+    this.state.phase = 'lobby';
+    this.state.players = this.state.players.filter(p => p.connected);
+    this.state.round = 0;
+    this.state.circle = [];
+    this.state.stories = [];
+    this.state.assignments = {};
+    this.state.submitted = [];
+    this.state.reading = null;
+    this.syncDefaultRounds();
+    this.broadcast();
+  }
+
   destroy(): void {
     this.clearTimer();
   }
